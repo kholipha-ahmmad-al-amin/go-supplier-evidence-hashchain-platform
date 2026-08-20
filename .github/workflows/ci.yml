@@ -1,0 +1,12 @@
+name: verification
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.22.x' }
+      - run: go test ./...
+      - run: test "$(grep -c '^```mermaid$' README.md)" = 5
+      - run: "! grep -RInP '[\\x{2013}\\x{2014}]' --exclude-dir=.git ."

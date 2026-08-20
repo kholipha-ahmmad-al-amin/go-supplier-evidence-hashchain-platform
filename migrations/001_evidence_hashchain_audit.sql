@@ -1,0 +1,2 @@
+CREATE TABLE supplier_evidence_hashchain_entries (evidence_id VARCHAR(100) PRIMARY KEY, supplier_id VARCHAR(100) NOT NULL, evidence_type VARCHAR(80) NOT NULL, previous_hash CHAR(64), evidence_hash CHAR(64) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL);
+CREATE TABLE supplier_evidence_hashchain_audits (id UUID PRIMARY KEY, evidence_id VARCHAR(100) NOT NULL REFERENCES supplier_evidence_hashchain_entries(evidence_id), action VARCHAR(80) NOT NULL, actor_role VARCHAR(80) NOT NULL, occurred_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);

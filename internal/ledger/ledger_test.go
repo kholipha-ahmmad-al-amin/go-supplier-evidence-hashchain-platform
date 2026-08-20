@@ -1,0 +1,7 @@
+package ledger
+
+import "testing"
+
+func TestAppendAndVerifyHashChain(t *testing.T) { app:=New();if _,err:=app.Append("compliance-recorder","EVD-269","SUP-269","certificate","Certificate renewal evidence");err!=nil{t.Fatal(err)};if _,err:=app.Append("compliance-recorder","EVD-270","SUP-269","inspection","Inspection closure evidence");err!=nil{t.Fatal(err)};if err:=app.Verify("evidence-auditor");err!=nil{t.Fatal(err)} }
+func TestAuthorizationValidationConflictAndMissingControls(t *testing.T) { app:=New();if _,err:=app.Append("supplier-owner","EVD-269","SUP-269","certificate","Certificate renewal evidence");err==nil{t.Fatal("expected authorization failure")};if _,err:=app.Append("compliance-recorder","bad","bad","","short");err==nil{t.Fatal("expected validation failure")};app.Append("compliance-recorder","EVD-269","SUP-269","certificate","Certificate renewal evidence");if _,err:=app.Append("compliance-recorder","EVD-269","SUP-269","certificate","Certificate renewal evidence");err==nil{t.Fatal("expected conflict")};if _,err:=app.Get("EVD-none");err==nil{t.Fatal("expected missing evidence")};if err:=app.Verify("supplier-owner");err==nil{t.Fatal("expected verification authorization failure")} }
+func TestTamperingFailsVerification(t *testing.T) { app:=New();app.Append("compliance-recorder","EVD-269","SUP-269","certificate","Certificate renewal evidence");app.entries[0].Body="Tampered evidence";if err:=app.Verify("evidence-auditor");err==nil{t.Fatal("expected integrity failure")} }
